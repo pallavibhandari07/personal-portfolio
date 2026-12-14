@@ -1,19 +1,31 @@
 import { useEffect, useState } from "react";
 import { MotionConfig } from "framer-motion";
+import { Route, Routes, useLocation } from "react-router-dom";
 import { NAV_ITEMS } from "./data/portfolioData";
+import { CustomCursor } from "./components/CustomCursor";
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
-import { About } from "./components/About";
-import { Skills } from "./components/Skills";
 import { Projects } from "./components/Projects";
-import { Education } from "./components/Education";
-import { Certifications } from "./components/Certifications";
-import { DeveloperProfiles } from "./components/DeveloperProfiles";
-import { Contact } from "./components/Contact";
+import { About } from "./components/About";
 import { Footer } from "./components/Footer";
+import { ProjectDetail } from "./pages/ProjectDetail";
 
-export default function App() {
+function PortfolioHome() {
   const [activeSection, setActiveSection] = useState("home");
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      const targetId = hash.slice(1);
+      const timer = setTimeout(() => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth" });
+        }
+      }, 60);
+      return () => clearTimeout(timer);
+    }
+  }, [hash]);
 
   useEffect(() => {
     const sectionIds = NAV_ITEMS.map((item) => item.id);
@@ -34,8 +46,8 @@ export default function App() {
         }
       },
       {
-        rootMargin: "-25% 0px -55% 0px",
-        threshold: [0.1, 0.3, 0.6],
+        rootMargin: "-20% 0px -55% 0px",
+        threshold: [0.05, 0.25, 0.5],
       }
     );
 
@@ -44,30 +56,39 @@ export default function App() {
   }, []);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col">
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#302820] focus:text-[#F8F5EF] focus:text-sm focus:font-medium"
-        >
-          Skip to content
-        </a>
+    <div className="min-h-screen bg-[#161511] text-[#EFEADF]">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:px-4 focus:py-2 focus:bg-[#EFEADF] focus:text-[#161511] focus:text-xs focus:uppercase focus:tracking-widest"
+      >
+        Skip to content
+      </a>
 
-        <Navbar activeSection={activeSection} />
+      <Navbar activeSection={activeSection} />
 
-        <main id="main-content" className="flex-1">
-          <Hero />
-          <About />
-          <Skills />
+      {/* Sticky Hero sits beneath the scrolling sheets layer */}
+      <Hero activeSection={activeSection} />
+
+      <div id="main-content" className="sheets-stack">
+        <main>
           <Projects />
-          <Education />
-          <Certifications />
-          <DeveloperProfiles />
-          <Contact />
+          <About />
         </main>
-
-        <Footer />
+        <Footer room="room-paper" />
       </div>
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <MotionConfig reducedMotion="user">
+      <CustomCursor />
+      <Routes>
+        <Route path="/" element={<PortfolioHome />} />
+        <Route path="/projects/:slug" element={<ProjectDetail />} />
+        <Route path="*" element={<PortfolioHome />} />
+      </Routes>
     </MotionConfig>
   );
 }

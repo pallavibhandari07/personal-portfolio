@@ -1,90 +1,66 @@
 import { motion } from "framer-motion";
-import { GraduationCap } from "lucide-react";
 import { EDUCATION_TIMELINE } from "../data/portfolioData";
-import { SectionHeader } from "./SectionHeader";
 import { EDITORIAL_EASE, VIEWPORT_CONFIG } from "../utils/motion";
 
 export function Education() {
   return (
     <section
       id="education"
-      className="py-20 sm:py-28 border-t border-[#DED7CC] bg-[#EEE8DD]/45"
+      className="room-paper px-[var(--pad)] py-20 sm:py-24 border-t border-[var(--rule)]"
     >
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        <SectionHeader
-          eyebrow="Education"
-          title="Academic"
-          italicAccent="journey."
-          subtitle="Structured computer science education anchored in AI/ML, core engineering fundamentals, and continuous project work."
-        />
+      <div className="max-w-[1400px] mx-auto">
+        <div className="flex flex-wrap items-baseline justify-between gap-4 pb-6 mb-12 border-b border-[var(--rule)]">
+          <p className="text-[12px] sm:text-[13px] uppercase tracking-[0.16em] text-[var(--mu)]">
+            V. Education
+          </p>
+          <span className="font-serif italic text-lg text-[var(--mu)]">
+            Academic background
+          </span>
+        </div>
 
-        <div className="relative pl-6 sm:pl-8 border-l border-[#DED7CC] space-y-7 max-w-3xl">
+        <div className="divide-y divide-[var(--rule)] border-b border-[var(--rule)]">
           {EDUCATION_TIMELINE.map((edu, idx) => (
             <motion.div
               key={edu.level}
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT_CONFIG}
               transition={{
-                duration: 0.45,
-                delay: idx * 0.08,
+                duration: 0.55,
+                delay: idx * 0.06,
                 ease: EDITORIAL_EASE,
               }}
-              className="relative"
+              className="py-7 sm:py-8 grid grid-cols-1 md:grid-cols-[260px_1fr_auto] gap-3 md:gap-10 items-baseline"
             >
-              {/* Timeline Node */}
-              <span
-                aria-hidden="true"
-                className={`absolute -left-[31px] sm:-left-[39px] top-7 w-3.5 h-3.5 rounded-full border-2 ${
-                  edu.current
-                    ? "bg-[#B77B63] border-[#F8F5EF] ring-4 ring-[#B77B63]/20"
-                    : "bg-[#EEE8DD] border-[#81776D]"
-                }`}
-              />
-
-              <motion.div
-                whileHover={{ y: -3 }}
-                transition={{ duration: 0.25, ease: EDITORIAL_EASE }}
-                className="editorial-card editorial-hover rounded-2xl p-6 sm:p-7"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                  <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#B77B63]">
-                    <GraduationCap className="w-4 h-4" />
-                    {edu.level}
+              <div className="text-xs uppercase tracking-[0.16em] text-[var(--mu)]">
+                <span>{edu.level}</span>
+                {edu.status && (
+                  <span className="block mt-1 text-[11px] text-[var(--lt)]">
+                    {edu.status}
                   </span>
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="font-mono text-xs text-[#81776D]">
-                      {edu.period}
-                    </span>
-                    {edu.current && (
-                      <span className="px-3 py-0.5 rounded-full text-[11px] font-medium bg-[#B77B63]/12 text-[#8E5740] border border-[#B77B63]/30">
-                        {edu.status}
-                      </span>
-                    )}
-                  </div>
-                </div>
+                )}
+              </div>
 
-                <h3 className="font-display text-xl sm:text-[1.35rem] font-medium text-[#302820]">
+              <div className="min-w-0">
+                <h3 className="font-serif text-xl sm:text-2xl text-[var(--ink)]">
                   {edu.title}
                 </h3>
-
-                <p className="mt-1.5 text-sm font-medium text-[#302820]/90">
+                <p className="mt-1.5 text-sm text-[var(--ink)]">
                   {edu.institution}
                 </p>
-
                 {edu.university && (
-                  <p className="mt-1 text-xs text-[#81776D]">
-                    <span className="font-medium text-[#302820]/80">
-                      University:
-                    </span>{" "}
-                    {edu.university}
+                  <p className="mt-0.5 text-xs text-[var(--mu)]">
+                    University: {edu.university}
                   </p>
                 )}
-
-                <p className="mt-3 text-sm text-[#81776D] leading-relaxed">
+                <p className="mt-3 text-xs sm:text-[13px] leading-relaxed text-[var(--mu)] max-w-2xl">
                   {edu.description}
                 </p>
-              </motion.div>
+              </div>
+
+              <div className="text-xs uppercase tracking-[0.14em] text-[var(--mu)] md:text-right">
+                {edu.period}
+              </div>
             </motion.div>
           ))}
         </div>

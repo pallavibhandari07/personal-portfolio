@@ -40,3 +40,37 @@ export function LeetCodeIcon({ className = "w-5 h-5" }) {
     </svg>
   );
 }
+
+export function CodeforcesIcon({ className = "w-5 h-5" }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <rect x="2" y="9" width="4.5" height="12" rx="1.2" opacity="0.72" />
+      <rect x="9.75" y="3" width="4.5" height="18" rx="1.2" />
+      <rect x="17.5" y="12" width="4.5" height="9" rx="1.2" opacity="0.82" />
+    </svg>
+  );
+}
+
+export function CodeChefIcon({ className = "w-5 h-5" }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M6.5 14.5C4.5 14 3.5 12.2 4 10.2C4.5 8.3 6.3 7.2 8.1 7.6C8.8 5.2 10.6 4 12 4C13.4 4 15.2 5.2 15.9 7.6C17.7 7.2 19.5 8.3 20 10.2C20.5 12.2 19.5 14 17.5 14.5" />
+      <path d="M7 14.5V18.5C7 19.3 7.7 20 8.5 20H15.5C16.3 20 17 19.3 17 18.5V14.5" />
+      <line x1="7" y1="16.8" x2="17" y2="16.8" />
+    </svg>
+  );
+}

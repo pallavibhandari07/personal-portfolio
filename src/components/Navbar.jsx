@@ -4,12 +4,19 @@ import { Menu, X } from "lucide-react";
 import { NAV_ITEMS, PERSONAL_INFO } from "../data/portfolioData";
 import { EDITORIAL_EASE } from "../utils/motion";
 
+const RAIL_LINKS = NAV_ITEMS;
+
 export function Navbar({ activeSection }) {
+  const [floatingVisible, setFloatingVisible] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
+    const onScroll = () => {
+      const heroEl = document.getElementById("home");
+      const threshold = heroEl ? heroEl.offsetHeight * 0.72 : 520;
+      setFloatingVisible(window.scrollY > threshold);
+    };
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -23,124 +30,90 @@ export function Navbar({ activeSection }) {
   }, []);
 
   return (
-    <header
-      className={`sticky top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-[#F8F5EF]/92 backdrop-blur-md border-b border-[#DED7CC] shadow-[0_8px_24px_-20px_rgba(48,40,32,0.18)]"
-          : "bg-[#F8F5EF]/75 backdrop-blur-sm border-b border-[#DED7CC]/60"
-      }`}
-    >
-      <nav
-        aria-label="Primary navigation"
-        className="max-w-6xl mx-auto px-5 sm:px-8 h-16 sm:h-[4.5rem] flex items-center justify-between"
+    <>
+      {/* Floating Sticky Navigation Bar (appears on scroll past Hero, inspired by siman.li .nav--float) */}
+      <header
+        aria-label="Floating navigation"
+        className={`fixed top-0 left-0 right-0 z-50 bg-[#161511]/92 backdrop-blur-md border-b border-[#2E2C29] transition-transform duration-400 ease-[cubic-bezier(.22,.61,.36,1)] ${
+          floatingVisible ? "translate-y-0" : "-translate-y-full pointer-events-none"
+        }`}
       >
-        <a
-          href="#home"
-          className="group flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B77B63] rounded-md py-1"
-        >
-          <motion.span
-            whileHover={{ scale: 1.05 }}
-            transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
-            className="w-9 h-9 rounded-full bg-[#EEE8DD] border border-[#DED7CC] flex items-center justify-center font-display font-semibold text-sm tracking-tight text-[#302820] group-hover:border-[#B77B63] transition-colors"
+        <div className="px-[var(--pad)] min-h-[56px] flex items-center justify-between gap-6">
+          <a
+            href="#home"
+            className="group inline-flex items-center text-[14px] uppercase tracking-[0.14em] text-[#EFEADF] hover:text-[#A39E92] transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[#EFEADF]"
           >
-            <span>P</span>
-            <span className="italic text-[#B77B63]">B</span>
-          </motion.span>
-          <span className="font-display font-medium text-base sm:text-[1.0625rem] text-[#302820] tracking-tight group-hover:text-[#B77B63] transition-colors">
-            {PERSONAL_INFO.name}
-          </span>
-        </a>
+            <span>{PERSONAL_INFO.name.toUpperCase()}</span>
+          </a>
 
-        {/* Desktop Links */}
-        <ul className="hidden md:flex items-center gap-1 lg:gap-2">
-          {NAV_ITEMS.map((item) => {
-            const isActive = activeSection === item.id;
-            return (
-              <li key={item.id}>
+          {/* Desktop Links (Home | Project | About) */}
+          <nav aria-label="Primary sections" className="hidden md:flex items-center gap-7">
+            {RAIL_LINKS.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
                 <a
+                  key={item.id}
                   href={`#${item.id}`}
                   aria-current={isActive ? "page" : undefined}
-                  className={`group relative px-3 py-2 text-[13px] font-medium tracking-wide transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B77B63] rounded-md ${
+                  className={`relative py-2 text-[13px] uppercase tracking-[0.06em] whitespace-nowrap transition-colors hover:underline underline-offset-[5px] decoration-1 ${
                     isActive
-                      ? "text-[#302820]"
-                      : "text-[#81776D] hover:text-[#302820]"
+                      ? "text-[#EFEADF] underline"
+                      : "text-[#A39E92] hover:text-[#EFEADF]"
                   }`}
                 >
                   {item.label}
-                  {!isActive && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute left-3 right-3 -bottom-0.5 h-[1px] bg-[#B77B63]/45 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-200"
-                    />
-                  )}
-                  {isActive && (
-                    <motion.span
-                      layoutId="activeNavUnderline"
-                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      className="absolute left-3 right-3 -bottom-0.5 h-[1.5px] bg-[#B77B63]"
-                    />
-                  )}
                 </a>
-              </li>
-            );
-          })}
-        </ul>
+              );
+            })}
+          </nav>
 
-        {/* Mobile Toggle */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-menu"
-          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-          className="md:hidden p-2 rounded-full text-[#302820] hover:bg-[#EEE8DD] border border-[#DED7CC] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B77B63]"
-        >
-          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
-      </nav>
-
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            id="mobile-menu"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.24, ease: EDITORIAL_EASE }}
-            className="md:hidden overflow-hidden border-t border-[#DED7CC] bg-[#F8F5EF]"
+          {/* Mobile Drawer Trigger */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-controls="floating-mobile-menu"
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            className="md:hidden p-2 border border-[#2E2C29] text-[#EFEADF] hover:border-[#EFEADF] transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[#EFEADF]"
           >
-            <ul className="max-w-6xl mx-auto px-5 py-4 divide-y divide-[#DED7CC]/60">
-              {NAV_ITEMS.map((item, idx) => {
-                const isActive = activeSection === item.id;
-                return (
-                  <motion.li
-                    key={item.id}
-                    initial={{ opacity: 0, x: -8 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.2, delay: idx * 0.03 }}
-                  >
-                    <a
-                      href={`#${item.id}`}
-                      onClick={() => setMobileOpen(false)}
-                      className={`flex items-center justify-between py-3 text-sm font-medium transition-colors ${
-                        isActive
-                          ? "text-[#B77B63]"
-                          : "text-[#302820] hover:text-[#B77B63]"
-                      }`}
-                    >
-                      <span>{item.label}</span>
-                      {isActive && (
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#B77B63]" />
-                      )}
-                    </a>
-                  </motion.li>
-                );
-              })}
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </header>
+            {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+          </button>
+        </div>
+
+        <AnimatePresence>
+          {mobileOpen && floatingVisible && (
+            <motion.nav
+              id="floating-mobile-menu"
+              aria-label="Mobile sections"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.25, ease: EDITORIAL_EASE }}
+              className="md:hidden overflow-hidden border-t border-[#2E2C29] bg-[#161511]"
+            >
+              <ul className="px-[var(--pad)] py-3 divide-y divide-[#2E2C29]">
+                {NAV_ITEMS.map((item) => {
+                  const isActive = activeSection === item.id;
+                  return (
+                    <li key={item.id}>
+                      <a
+                        href={`#${item.id}`}
+                        onClick={() => setMobileOpen(false)}
+                        className={`flex items-center justify-between py-3 text-xs uppercase tracking-[0.12em] transition-colors ${
+                          isActive ? "text-[#EFEADF]" : "text-[#A39E92] hover:text-[#EFEADF]"
+                        }`}
+                      >
+                        <span>{item.label}</span>
+                        {isActive && <span className="text-[10px]">[x]</span>}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </motion.nav>
+          )}
+        </AnimatePresence>
+      </header>
+    </>
   );
 }

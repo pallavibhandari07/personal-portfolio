@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Award, CheckCircle2, Download, ExternalLink, Eye, X } from "lucide-react";
+import { Download, ExternalLink, Eye, X } from "lucide-react";
 import { CERTIFICATIONS } from "../data/portfolioData";
-import { SectionHeader } from "./SectionHeader";
 import { EDITORIAL_EASE, VIEWPORT_CONFIG } from "../utils/motion";
 
 export function Certifications() {
@@ -20,117 +19,102 @@ export function Certifications() {
   return (
     <section
       id="certifications"
-      className="py-20 sm:py-28 border-t border-[#DED7CC]"
+      className="room-ink px-[var(--pad)] py-20 sm:py-24 border-t border-[var(--rule)]"
     >
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        <SectionHeader
-          eyebrow="Certifications"
-          title="Verified"
-          italicAccent="credentials."
-          subtitle="Recognized training and verified completion credentials."
-        />
+      <div className="max-w-[1400px] mx-auto">
+        <div className="flex flex-wrap items-baseline justify-between gap-4 pb-6 mb-12 border-b border-[#2E2C29]">
+          <p className="text-[12px] sm:text-[13px] uppercase tracking-[0.16em] text-[#A39E92]">
+            VI. Certifications
+          </p>
+          <span className="font-serif italic text-lg text-[#A39E92]">
+            Verified credentials
+          </span>
+        </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="space-y-8">
           {CERTIFICATIONS.map((cert) => (
             <motion.div
               key={cert.certificateId}
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT_CONFIG}
-              whileHover={{ y: -3 }}
-              transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
-              className="lg:col-span-9 editorial-card editorial-hover rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row gap-7 items-start"
+              transition={{ duration: 0.6, ease: EDITORIAL_EASE }}
+              className="grid grid-cols-1 md:grid-cols-[260px_1fr] gap-8 md:gap-12 items-start border-b border-[#2E2C29] pb-10"
             >
-              {/* Matted Certificate Thumbnail Preview */}
+              {/* Framed Certificate Preview */}
               <button
                 type="button"
                 onClick={() => setSelectedCert(cert)}
                 aria-label={`Preview ${cert.title} certificate`}
-                className="group relative w-full sm:w-56 aspect-[4/3] shrink-0 rounded-2xl overflow-hidden border border-[#DED7CC] bg-[#EEE8DD] p-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B77B63] cursor-pointer"
+                className="group relative w-full max-w-[260px] text-left focus:outline-none focus-visible:ring-1 focus-visible:ring-[#EFEADF]"
               >
-                <div className="relative w-full h-full rounded-xl overflow-hidden border border-[#DED7CC]">
+                <span className="scroll-rod" aria-hidden="true" />
+                <div className="relative aspect-[4/3] overflow-hidden border-x border-[#B4AEA1]/60 bg-[#11100C]">
                   <img
                     src={cert.previewImage}
                     alt={`${cert.issuer} ${cert.title} Certificate`}
                     loading="lazy"
-                    className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                    className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-[#302820]/35 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                    <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F8F5EF] text-xs font-medium text-[#302820] border border-[#DED7CC] shadow-sm">
-                      <Eye className="w-3.5 h-3.5 text-[#B77B63]" />
+                  <div className="absolute inset-0 bg-[#161511]/55 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#161511] border border-[#EFEADF]/60 text-[11px] uppercase tracking-[0.14em] text-[#EFEADF]">
+                      <Eye className="w-3.5 h-3.5" />
                       Preview
                     </span>
                   </div>
                 </div>
+                <span className="scroll-rod" aria-hidden="true" />
               </button>
 
               {/* Details */}
-              <div className="flex-1 min-w-0">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EEE8DD] border border-[#DED7CC] text-[#302820] text-xs font-medium mb-3">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#B77B63]" />
-                  Verified Credential
+              <div className="flex flex-col justify-between">
+                <div className="flex flex-wrap items-baseline justify-between gap-3">
+                  <h3 className="font-serif text-2xl sm:text-3xl text-[#EFEADF]">
+                    {cert.title}
+                  </h3>
+                  <span className="text-xs uppercase tracking-[0.14em] text-[#A39E92]">
+                    Issued by {cert.issuer}
+                  </span>
                 </div>
 
-                <h3 className="font-display text-2xl font-medium text-[#302820]">
-                  {cert.title}
-                </h3>
-
-                <p className="mt-1.5 text-sm text-[#81776D] flex items-center gap-1.5">
-                  <Award className="w-4 h-4 text-[#B77B63]" />
-                  Issued by{" "}
-                  <span className="font-semibold text-[#302820]">
-                    {cert.issuer}
-                  </span>
-                </p>
-
-                <dl className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                  <div className="rounded-xl bg-[#F8F5EF] border border-[#DED7CC] px-3.5 py-2.5">
-                    <dt className="uppercase tracking-[0.16em] text-[10px] text-[#81776D]">
-                      Completion Date
-                    </dt>
-                    <dd className="mt-1 font-mono text-[#302820]">
+                <div className="mt-4 flex flex-wrap gap-x-8 gap-y-2 text-xs text-[#A39E92] border-y border-[#2E2C29] py-3">
+                  <span>
+                    Completion Date:{" "}
+                    <strong className="font-normal text-[#EFEADF]">
                       {cert.completionDate}
-                    </dd>
-                  </div>
-                  <div className="rounded-xl bg-[#F8F5EF] border border-[#DED7CC] px-3.5 py-2.5">
-                    <dt className="uppercase tracking-[0.16em] text-[10px] text-[#81776D]">
-                      Certificate ID
-                    </dt>
-                    <dd className="mt-1 font-mono text-[#B77B63] font-medium">
+                    </strong>
+                  </span>
+                  <span>
+                    Certificate ID:{" "}
+                    <strong className="font-normal text-[#EFEADF]">
                       {cert.certificateId}
-                    </dd>
-                  </div>
-                </dl>
+                    </strong>
+                  </span>
+                </div>
 
-                <p className="mt-4 text-sm text-[#81776D] leading-relaxed">
+                <p className="mt-4 text-xs sm:text-[13px] leading-relaxed text-[#A39E92] max-w-2xl">
                   {cert.summary}
                 </p>
 
-                <div className="mt-6 flex flex-wrap gap-3">
-                  <motion.button
+                <div className="mt-6 flex flex-wrap items-center gap-6 text-xs uppercase tracking-[0.14em]">
+                  <button
                     type="button"
                     onClick={() => setSelectedCert(cert)}
-                    whileHover={{ y: -1.5 }}
-                    whileTap={{ scale: 0.98 }}
-                    transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#302820] hover:bg-[#B77B63] text-[#F8F5EF] text-xs font-medium transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B77B63]"
+                    className="lk-wave text-[#EFEADF]"
                   >
                     <Eye className="w-3.5 h-3.5" />
                     View Certificate
-                  </motion.button>
+                  </button>
 
-                  <motion.a
+                  <a
                     href={cert.pdfUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    whileHover={{ y: -1.5 }}
-                    whileTap={{ scale: 0.98 }}
-                    transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#EEE8DD] hover:bg-[#E5DDD0] border border-[#DED7CC] hover:border-[#B77B63] text-[#302820] text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B77B63]"
+                    className="lk-wave text-[#A39E92] hover:text-[#EFEADF] transition-colors"
                   >
-                    <ExternalLink className="w-3.5 h-3.5 text-[#B77B63]" />
-                    Open PDF
-                  </motion.a>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    Open PDF ↗
+                  </a>
                 </div>
               </div>
             </motion.div>
@@ -149,54 +133,54 @@ export function Certifications() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="certificate-modal-title"
-            className="fixed inset-0 z-50 bg-[#302820]/65 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+            className="fixed inset-0 z-50 bg-[#0C0B09]/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.96, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
-              transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
+              transition={{ duration: 0.25, ease: EDITORIAL_EASE }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-3xl rounded-2xl overflow-hidden bg-[#F8F5EF] border border-[#DED7CC] shadow-2xl"
+              className="w-full max-w-3xl bg-[#161511] border border-[#2E2C29] shadow-2xl overflow-hidden"
             >
-              <div className="flex items-center justify-between gap-3 px-5 py-4 border-b border-[#DED7CC] bg-[#FAF7F2]">
+              <div className="flex items-center justify-between gap-3 px-5 py-4 border-b border-[#2E2C29]">
                 <div>
                   <h4
                     id="certificate-modal-title"
-                    className="font-display font-medium text-lg text-[#302820]"
+                    className="font-serif text-lg sm:text-xl text-[#EFEADF]"
                   >
                     {selectedCert.issuer} — {selectedCert.title}
                   </h4>
-                  <p className="font-mono text-xs text-[#81776D]">
+                  <p className="text-xs text-[#A39E92]">
                     ID: {selectedCert.certificateId} · {selectedCert.completionDate}
                   </p>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-3">
                   <a
                     href={selectedCert.pdfUrl}
                     download
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#EEE8DD] hover:bg-[#E5DDD0] border border-[#DED7CC] text-xs font-medium text-[#302820] transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 border border-[#2E2C29] hover:border-[#EFEADF] text-xs uppercase tracking-[0.1em] text-[#EFEADF] transition-colors"
                   >
-                    <Download className="w-3.5 h-3.5 text-[#B77B63]" />
+                    <Download className="w-3.5 h-3.5" />
                     Download PDF
                   </a>
                   <button
                     type="button"
                     onClick={() => setSelectedCert(null)}
                     aria-label="Close certificate preview"
-                    className="p-2 rounded-full text-[#81776D] hover:text-[#302820] hover:bg-[#EEE8DD] transition-colors cursor-pointer"
+                    className="p-2 border border-[#2E2C29] text-[#A39E92] hover:text-[#EFEADF] hover:border-[#EFEADF] transition-colors"
                   >
-                    <X className="w-5 h-5" />
+                    <X className="w-4 h-4" />
                   </button>
                 </div>
               </div>
 
-              <div className="p-4 sm:p-6 bg-[#EEE8DD] flex items-center justify-center">
+              <div className="p-4 sm:p-6 bg-[#11100C] flex items-center justify-center">
                 <img
                   src={selectedCert.previewImage}
                   alt={`${selectedCert.issuer} ${selectedCert.title} Certificate`}
-                  className="w-full max-h-[72vh] object-contain rounded-xl border border-[#DED7CC] bg-white"
+                  className="w-full max-h-[72vh] object-contain border border-[#2E2C29] bg-white"
                 />
               </div>
             </motion.div>
