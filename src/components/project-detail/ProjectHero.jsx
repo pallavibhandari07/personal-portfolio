@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Lock } from "lucide-react";
 import { EDITORIAL_EASE } from "../../utils/motion";
 import { ProjectPreview } from "../ProjectPreview";
+import { SolinRollTitle } from "../SolinRollTitle";
 
 export function ProjectHero({ project, index, total }) {
   const indexLabel = String(index + 1).padStart(2, "0");
@@ -10,16 +11,27 @@ export function ProjectHero({ project, index, total }) {
   const displayUrl = (project.liveUrl || project.githubUrl).replace(/^https?:\/\//, "");
 
   return (
-    <section className="room-ink px-[var(--pad)] pt-12 pb-20 sm:pt-20 sm:pb-28">
+    <section
+      className="px-[var(--solin-gutter)] pt-12 pb-20 sm:pt-20 sm:pb-28 bg-[#0C0C0D] text-[#F3F3F0]"
+      style={{
+        "--bg": "#0C0C0D",
+        "--surface": "#141416",
+        "--ink": "#F3F3F0",
+        "--mu": "#9E9EA6",
+        "--lt": "#72727A",
+        "--rule": "rgba(255,255,255,0.12)",
+      }}
+    >
       <div className="max-w-[1400px] mx-auto">
         <motion.div
           initial={{ opacity: 0.92, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, ease: EDITORIAL_EASE }}
-          className="flex flex-wrap items-center justify-between gap-3 pb-5 mb-10 border-b border-[var(--rule)] text-[11px] sm:text-xs uppercase tracking-[0.18em] text-[var(--mu)]"
+          className="solin-mono flex flex-wrap items-center justify-between gap-3 pb-5 mb-10 border-b border-[var(--rule)] text-[11px] sm:text-xs uppercase tracking-[0.16em] text-[var(--mu)]"
         >
           <span>
-            Case Study · {indexLabel} / {totalLabel}
+            <span className="text-[#FF521B] mr-2">●</span>
+            Stage · {indexLabel} / {totalLabel}
           </span>
           <span>{project.category}</span>
         </motion.div>
@@ -28,12 +40,9 @@ export function ProjectHero({ project, index, total }) {
           initial={{ opacity: 0.95, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: EDITORIAL_EASE }}
-          className="font-serif text-[clamp(2.75rem,6.4vw,6.25rem)] leading-[0.98] tracking-[-0.02em] text-[var(--ink)] max-w-5xl"
+          className="solin-title text-[clamp(2.8rem,6.6vw,6.4rem)] text-[var(--ink)] max-w-5xl"
         >
-          {project.title}
-          <span className="hero-blink ml-1" aria-hidden="true">
-            _
-          </span>
+          <SolinRollTitle text={project.title} mode="css" />
         </motion.h1>
 
         <motion.div
@@ -42,10 +51,10 @@ export function ProjectHero({ project, index, total }) {
           transition={{ duration: 0.5, delay: 0.05, ease: EDITORIAL_EASE }}
           className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end"
         >
-          <p className="lg:col-span-7 font-serif text-xl sm:text-2xl leading-[1.45] text-[var(--ink)]/85">
+          <p className="lg:col-span-7 solin-lead text-xl sm:text-2xl text-[var(--ink)]/90">
             {project.description}
           </p>
-          <div className="lg:col-span-5 lg:text-right flex flex-wrap lg:justify-end gap-2 text-[11px] uppercase tracking-[0.12em] text-[var(--mu)]">
+          <div className="lg:col-span-5 lg:text-right flex flex-wrap lg:justify-end gap-2 solin-mono text-[11px] uppercase tracking-[0.1em] text-[var(--mu)]">
             {project.techStack.map((tech, idx) => (
               <span key={tech} className="inline-flex items-center gap-2">
                 <span>{tech}</span>

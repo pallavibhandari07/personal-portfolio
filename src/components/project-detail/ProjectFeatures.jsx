@@ -4,15 +4,26 @@ import { ProjectTechStack } from "./ProjectTechStack";
 
 export function ProjectFeatures({ project }) {
   return (
-    <section className="room-paper px-[var(--pad)] py-20 sm:py-28 border-t border-[var(--rule)]">
+    <section
+      className="px-[var(--solin-gutter)] py-20 sm:py-28 bg-[#EAEAE6] text-[#121213] border-t border-black/15"
+      style={{
+        "--bg": "#EAEAE6",
+        "--surface": "#DFDFDA",
+        "--surface-hover": "#E2E2DC",
+        "--ink": "#121213",
+        "--mu": "#55555B",
+        "--lt": "#7A7A82",
+        "--rule": "rgba(18,18,19,0.14)",
+      }}
+    >
       <div className="max-w-[1400px] mx-auto space-y-20">
         {/* Key Features */}
         <div>
           <div className="flex flex-wrap items-baseline justify-between gap-4 pb-6 mb-10 border-b border-[var(--rule)]">
-            <h2 className="text-[12px] sm:text-[13px] font-mono uppercase tracking-[0.16em] text-[var(--mu)]">
+            <h2 className="solin-mono text-[12px] sm:text-[13px] uppercase tracking-[0.16em] text-[#FF521B]">
               Key Features
             </h2>
-            <span className="font-serif italic text-lg text-[var(--mu)]">
+            <span className="solin-mono text-xs uppercase tracking-[0.12em] text-[var(--mu)]">
               Core implementation capabilities
             </span>
           </div>
@@ -31,13 +42,13 @@ export function ProjectFeatures({ project }) {
                 }}
                 className="border-r border-b border-[var(--rule)] p-6 sm:p-8 bg-[var(--bg)] hover:bg-[var(--surface-hover)] transition-colors"
               >
-                <span className="text-[11px] text-[var(--lt)]">
+                <span className="solin-mono text-[11px] text-[#FF521B]">
                   {String(idx + 1).padStart(2, "0")}
                 </span>
-                <h3 className="mt-2 font-serif text-2xl text-[var(--ink)]">
+                <h3 className="mt-2 solin-lead text-xl sm:text-2xl text-[var(--ink)]">
                   {feat.title}
                 </h3>
-                <p className="mt-2.5 text-xs sm:text-[13px] leading-relaxed text-[var(--mu)]">
+                <p className="mt-2.5 text-sm leading-relaxed text-[var(--mu)]">
                   {feat.detail}
                 </p>
               </motion.div>

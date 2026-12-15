@@ -8,10 +8,10 @@ import { RiverBoatScene } from "./RiverBoatScene";
 
 const HERO_NAV_LINKS = NAV_ITEMS;
 const INTRO_SEGMENTS = [
-  "A second-year",
-  "Computer Science student",
-  "specialising in",
-  "AI & ML.",
+  "A B.Tech undergraduate",
+  "studying Computer Science",
+  "and Engineering",
+  "(AI & ML).",
 ];
 const FULL_INTRO_SENTENCE = INTRO_SEGMENTS.join(" ");
 

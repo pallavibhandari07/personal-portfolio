@@ -75,11 +75,46 @@
     font-weight: 400;
     letter-spacing: -0.02em;
   }
+}
 
-  ::selection {
-    background-color: color-mix(in srgb, var(--ink) 20%, transparent);
-    color: var(--ink);
-  }
+::selection {
+  background-color: rgba(239, 234, 223, 0.28);
+  color: #EFEADF;
+}
+
+::-moz-selection {
+  background-color: rgba(239, 234, 223, 0.28);
+  color: #EFEADF;
+}
+
+.room-paper::selection,
+.room-paper *::selection {
+  background-color: rgba(26, 25, 22, 0.18);
+  color: #1A1916;
+}
+
+.room-paper::-moz-selection,
+.room-paper *::-moz-selection {
+  background-color: rgba(26, 25, 22, 0.18);
+  color: #1A1916;
+}
+
+.room-paper [role="dialog"]::selection,
+.room-paper [role="dialog"] *::selection {
+  background-color: rgba(239, 234, 223, 0.28);
+  color: #EFEADF;
+}
+
+.room-paper [role="dialog"]::-moz-selection,
+.room-paper [role="dialog"] *::-moz-selection {
+  background-color: rgba(239, 234, 223, 0.28);
+  color: #EFEADF;
+}
+
+.solin-projects *::selection,
+.solin-case *::selection {
+  background-color: #FF521B;
+  color: #FFFFFF;
 }
 
 @media (pointer: fine) {
@@ -669,7 +704,116 @@
   .sprig-sway,
   .mote-float,
   .sunlight-wash,
+  .solin-letter,
+  .solin-chip-float,
+  .solin-rise-css,
   .lk-wave:hover::after {
     animation: none !important;
   }
+  .solin-rise-char {
+    transform: none !important;
+  }
+}
+
+/* =====================================================================
+   Scoped Andrey Solin (andreysol.in) Experience for Project Section Only
+   ===================================================================== */
+.solin-projects,
+.solin-case {
+  --solin-sans: "Archivo", system-ui, -apple-system, sans-serif;
+  --solin-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --solin-accent: #FF521B;
+  --solin-gutter: clamp(16px, 2vw, 28px);
+  font-family: var(--solin-sans);
+}
+
+.solin-title {
+  font-family: var(--solin-sans);
+  font-weight: 800;
+  font-stretch: 75%;
+  letter-spacing: -0.015em;
+  line-height: 0.92;
+  font-variant-numeric: tabular-nums;
+}
+
+.solin-lead {
+  font-family: var(--solin-sans);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.18;
+}
+
+.solin-mono {
+  font-family: var(--solin-mono);
+}
+
+@keyframes solin-letter-rise {
+  0% {
+    transform: translateY(112%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+}
+
+.solin-letter {
+  display: inline-block;
+  animation: solin-letter-rise 0.68s cubic-bezier(0.2, 0.9, 0.25, 1.12) both;
+}
+
+@keyframes solin-chip-float {
+  0% {
+    transform: translate3d(0px, 0px, 0) rotate(var(--r, -4deg));
+  }
+  100% {
+    transform: translate3d(0px, -9px, 0) rotate(calc(var(--r, -4deg) + 3deg));
+  }
+}
+
+.solin-chip-float {
+  animation: solin-chip-float var(--d, 4.2s) ease-in-out var(--dl, 0s) infinite alternate;
+}
+
+.solin-stage-dotgrid {
+  background-image: radial-gradient(circle, var(--stage-dot, rgba(255, 255, 255, 0.14)) 1px, transparent 1.3px);
+  background-size: 14px 14px;
+}
+
+/* Reference [data-rise] clipped word wrappers and upward character reveals */
+.solin-rise-title {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.06em 0.22em;
+  width: 100%;
+  vertical-align: baseline;
+}
+
+.solin-rise-word {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  margin-left: -0.02em;
+  padding: 0.06em 0.04em 0.04em 0;
+  overflow: hidden;
+  vertical-align: baseline;
+}
+
+.solin-rise-char {
+  display: inline-block;
+  will-change: transform;
+}
+
+@keyframes solin-rise-keyframes {
+  0% {
+    transform: translate3d(0, 115%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.solin-rise-css {
+  animation: solin-rise-keyframes 0.7s cubic-bezier(0.2, 0.9, 0.25, 1.12) both;
 }

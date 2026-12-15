@@ -61,7 +61,7 @@ export function ProjectDetail() {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.4, ease: EDITORIAL_EASE }}
-      className="min-h-screen bg-[#161511]"
+      className="solin-case min-h-screen bg-[#0C0C0D] text-[#F3F3F0]"
     >
       <ProjectDetailNav />
       <main>

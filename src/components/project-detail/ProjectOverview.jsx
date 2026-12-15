@@ -6,10 +6,20 @@ export function ProjectOverview({ project }) {
   const { overview } = project;
 
   return (
-    <section className="room-paper px-[var(--pad)] py-20 sm:py-28 border-t border-[var(--rule)]">
+    <section
+      className="px-[var(--solin-gutter)] py-20 sm:py-28 bg-[#EAEAE6] text-[#121213] border-t border-black/15"
+      style={{
+        "--bg": "#EAEAE6",
+        "--surface": "#DFDFDA",
+        "--ink": "#121213",
+        "--mu": "#55555B",
+        "--lt": "#7A7A82",
+        "--rule": "rgba(18,18,19,0.14)",
+      }}
+    >
       <div className="max-w-[1400px] mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
-          {/* Left Narrative Column (matches siman.li .d-lede) */}
+          {/* Left Narrative Column */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -18,15 +28,17 @@ export function ProjectOverview({ project }) {
             className="lg:col-span-7 min-w-0 space-y-12"
           >
             <div>
-              <h2 className="text-xs uppercase tracking-[0.18em] text-[var(--ink)] mb-4">
+              <h2 className="solin-mono text-xs uppercase tracking-[0.16em] text-[#FF521B] mb-4">
                 About the Project
               </h2>
-              <div className="font-serif text-[19px] sm:text-[21px] leading-[1.6] text-[var(--mu)] space-y-4">
-                <p className="text-[var(--ink)]">{overview.whatItIs}</p>
+              <div className="text-[17px] sm:text-[18px] leading-[1.6] text-[var(--mu)] space-y-4">
+                <p className="solin-lead text-[20px] sm:text-[23px] text-[var(--ink)]">
+                  {overview.whatItIs}
+                </p>
                 <p>{overview.problemSolved}</p>
                 <p>{overview.howItWorks}</p>
                 <p>
-                  <strong className="font-normal text-[var(--ink)]">
+                  <strong className="font-semibold text-[var(--ink)]">
                     Who it serves:
                   </strong>{" "}
                   {overview.whoCanUseIt}
@@ -37,13 +49,13 @@ export function ProjectOverview({ project }) {
             <ProjectContributions items={project.whatIDid} />
           </motion.div>
 
-          {/* Right Metadata Specification Column (matches siman.li .d-meta) */}
+          {/* Right Metadata Specification Column */}
           <motion.dl
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_CONFIG}
             transition={{ duration: 0.65, delay: 0.08, ease: EDITORIAL_EASE }}
-            className="lg:col-span-5 min-w-0 m-0 divide-y divide-[var(--rule)] border-y border-[var(--rule)] text-xs sm:text-[13px]"
+            className="solin-mono lg:col-span-5 min-w-0 m-0 divide-y divide-[var(--rule)] border-y border-[var(--rule)] text-xs sm:text-[13px]"
           >
             <div className="py-4 grid grid-cols-[110px_1fr] gap-4 items-baseline">
               <dt className="uppercase tracking-[0.14em] text-[var(--ink)]">
